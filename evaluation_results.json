@@ -1,0 +1,1116 @@
+{
+  "generated_at_utc": "2026-03-02T13:09:46.895329+00:00",
+  "config": {
+    "runs": 1,
+    "no_llm": false,
+    "cache_off": true,
+    "dataset": "C:\\Users\\gabri\\OneDrive\\Documents\\dynamic_ai_chess\\eval_positions.json",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "stockfish_path": "stockfish_engine.exe"
+  },
+  "summary": {
+    "dataset_size": 25,
+    "runs_per_case": 1,
+    "total_rows": 25,
+    "cache_off": true,
+    "no_llm": false,
+    "latency_ms": {
+      "engine_avg": 1789.084,
+      "engine_median": 1603.163,
+      "concepts_avg": 0.214,
+      "concepts_median": 0.197,
+      "explain_avg": 711.33,
+      "explain_median": 693.781,
+      "total_avg": 2500.639,
+      "total_median": 2293.355
+    },
+    "quality_distribution": {
+      "Inaccuracy": 6,
+      "Mistake": 1,
+      "Illegal": 2,
+      "Good": 12,
+      "Unknown": 2,
+      "Blunder": 2
+    },
+    "explanation_source_distribution": {
+      "llm": 25
+    },
+    "concept_tag_frequency": {
+      "King in Check": 1,
+      "Hanging Piece (King on e1)": 1,
+      "Endgame Phase": 5,
+      "Pinned Piece on e4": 1,
+      "Hanging Piece (Bishop on e4)": 1,
+      "Fork Opportunity (Knight on d6)": 1,
+      "Hanging Piece (Queen on d4)": 1,
+      "Center Tension": 1,
+      "Hanging Piece (Pawn on e4)": 1,
+      "Pinned Piece on f2": 1,
+      "Hanging Piece (Pawn on c4)": 1
+    },
+    "error_count": 0,
+    "error_examples": {}
+  },
+  "cache_comparison": [
+    {
+      "cache_mode": "on",
+      "avg_total_ms": 2434.706,
+      "median_total_ms": 2256.538,
+      "cases": 25,
+      "errors": 0
+    },
+    {
+      "cache_mode": "off",
+      "avg_total_ms": 2526.926,
+      "median_total_ms": 2317.945,
+      "cases": 25,
+      "errors": 0
+    }
+  ],
+  "results": [
+    {
+      "run_index": 1,
+      "id": "P01",
+      "description": "blunder-level: weak king-side pawn move f2f3 from starting position",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "f2f3",
+      "quality": "Inaccuracy",
+      "eval_diff": 115,
+      "best_move": "e2e4",
+      "baseline_score": 40,
+      "user_score": -72,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1631.282,
+      "t_concepts_ms": 0.914,
+      "t_explain_ms": 695.886,
+      "t_total_ms": 2328.096,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Blunder",
+      "process_result": {
+        "quality": "Inaccuracy",
+        "eval_diff": 115,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Pawn moved from f2 to f3, a move that slightly weakens the kingside structure. This move seems to be preparing to develop other pieces, but it's not the most optimal choice as it doesn't control the center of the board as effectively as other moves. A more centralizing move like e2e4 would have been a stronger choice, as suggested by the engine.",
+        "baseline_score": 40,
+        "user_score": -75
+      },
+      "engine_direct": {
+        "user_move": "f2f3",
+        "best_move": "e2e4",
+        "eval_diff": 112,
+        "quality": "Inaccuracy",
+        "engine_score": -72,
+        "baseline_score": 40
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P02",
+      "description": "blunder-level: weak flank pawn move g2g4 from starting position",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "g2g4",
+      "quality": "Mistake",
+      "eval_diff": 165,
+      "best_move": "e2e4",
+      "baseline_score": 39,
+      "user_score": -126,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1603.821,
+      "t_concepts_ms": 0.251,
+      "t_explain_ms": 618.519,
+      "t_total_ms": 2222.604,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Blunder",
+      "process_result": {
+        "quality": "Mistake",
+        "eval_diff": 165,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Pawn moved from g2 to g4, which is a questionable decision. This move seems to be an attempt to gain space on the kingside, but it weakens the kingside structure and doesn't contribute to the overall development of the pieces. A more conventional and stronger move would have been to play e2e4, which is the recommended move by the engine.",
+        "baseline_score": 39,
+        "user_score": -126
+      },
+      "engine_direct": {
+        "user_move": "g2g4",
+        "best_move": "e2e4",
+        "eval_diff": 165,
+        "quality": "Mistake",
+        "engine_score": -126,
+        "baseline_score": 39
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P03",
+      "description": "blunder-level: overextended f-pawn thrust f2f4 from starting position",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "f2f4",
+      "quality": "Inaccuracy",
+      "eval_diff": 54,
+      "best_move": "e2e4",
+      "baseline_score": 38,
+      "user_score": -16,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1656.64,
+      "t_concepts_ms": 0.198,
+      "t_explain_ms": 628.642,
+      "t_total_ms": 2285.492,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Blunder",
+      "process_result": {
+        "quality": "Inaccuracy",
+        "eval_diff": 54,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Pawn moved from f2 to f4, which is an inaccuracy. This move aims to control the center of the board and create space for the pieces to develop, but it's not the most optimal choice as it slightly weakens the kingside. A more preferred move would have been to play e2e4, which is a more central and harmonious move, developing the pawn and preparing to develop other pieces.",
+        "baseline_score": 38,
+        "user_score": -16
+      },
+      "engine_direct": {
+        "user_move": "f2f4",
+        "best_move": "e2e4",
+        "eval_diff": 54,
+        "quality": "Inaccuracy",
+        "engine_score": -16,
+        "baseline_score": 38
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P04",
+      "description": "blunder-level/illegal: move from empty square a3a4",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "a3a4",
+      "quality": "Illegal",
+      "eval_diff": 0,
+      "best_move": "e2e4",
+      "baseline_score": 0,
+      "user_score": 0,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 563.441,
+      "t_concepts_ms": 0.197,
+      "t_explain_ms": 735.048,
+      "t_total_ms": 1298.704,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Illegal",
+      "process_result": {
+        "quality": "Illegal",
+        "eval_diff": 0,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The student moved the Unknown Piece from a3 to a4, which is an illegal move. The reasoning behind this move is unclear, but it's possible the student was trying to develop the piece or control the a4 square. However, since the move is illegal, it's not a valid attempt and we should focus on making a legal move, such as the engine's suggested e2e4.",
+        "baseline_score": 0,
+        "user_score": 0
+      },
+      "engine_direct": {
+        "quality": "Illegal",
+        "eval_diff": 0,
+        "best_move": "e2e4",
+        "user_move": "a3a4",
+        "baseline_score": 0,
+        "engine_score": 0
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P05",
+      "description": "blunder-level/illegal: king move into own pawn e1e2",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "e1e2",
+      "quality": "Illegal",
+      "eval_diff": 0,
+      "best_move": "e2e4",
+      "baseline_score": 0,
+      "user_score": 0,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 579.51,
+      "t_concepts_ms": 0.332,
+      "t_explain_ms": 739.501,
+      "t_total_ms": 1319.358,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Illegal",
+      "process_result": {
+        "quality": "Illegal",
+        "eval_diff": 0,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White King was moved from e1 to e2, which is an illegal move as it puts the king in a position that is not allowed according to chess rules. The reasoning behind this move is unclear, but it's possible that the player was trying to escape potential threats or prepare for future development. However, this move is not a valid option, and a better choice would be to focus on controlling the center with a move like e2e4.",
+        "baseline_score": 0,
+        "user_score": 0
+      },
+      "engine_direct": {
+        "quality": "Illegal",
+        "eval_diff": 0,
+        "best_move": "e2e4",
+        "user_move": "e1e2",
+        "baseline_score": 0,
+        "engine_score": 0
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P06",
+      "description": "mistake/inaccuracy: slow edge pawn a2a3",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "a2a3",
+      "quality": "Good",
+      "eval_diff": 41,
+      "best_move": "e2e4",
+      "baseline_score": 38,
+      "user_score": -2,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1686.126,
+      "t_concepts_ms": 0.197,
+      "t_explain_ms": 607.019,
+      "t_total_ms": 2293.355,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Inaccuracy",
+      "process_result": {
+        "quality": "Good",
+        "eval_diff": 41,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Pawn moved from a2 to a3, a good move that slightly supports the potential development of other pieces on the queenside. This move also prepares to potentially control key central squares, albeit indirectly, by giving more flexibility to other pieces to develop. The reasoning behind this move seems to be focused on gradual development and preparation, rather than immediate tactical plays.",
+        "baseline_score": 38,
+        "user_score": -3
+      },
+      "engine_direct": {
+        "user_move": "a2a3",
+        "best_move": "e2e4",
+        "eval_diff": 40,
+        "quality": "Good",
+        "engine_score": -2,
+        "baseline_score": 38
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P07",
+      "description": "mistake/inaccuracy: slow edge pawn h2h3",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "h2h3",
+      "quality": "Good",
+      "eval_diff": 49,
+      "best_move": "e2e4",
+      "baseline_score": 40,
+      "user_score": -10,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1606.097,
+      "t_concepts_ms": 0.193,
+      "t_explain_ms": 751.028,
+      "t_total_ms": 2357.329,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Inaccuracy",
+      "process_result": {
+        "quality": "Good",
+        "eval_diff": 49,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Pawn moved from h2 to h3, a good move that slightly supports the kingside and prepares for potential future development. This move also has the effect of slightly controlling the g4 square, although its primary purpose seems to be preparatory. By playing h2-h3, you're taking a subtle step towards controlling key squares and setting up for more significant maneuvers.",
+        "baseline_score": 39,
+        "user_score": -10
+      },
+      "engine_direct": {
+        "user_move": "h2h3",
+        "best_move": "e2e4",
+        "eval_diff": 50,
+        "quality": "Inaccuracy",
+        "engine_score": -10,
+        "baseline_score": 40
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P08",
+      "description": "mistake/inaccuracy: knight to rim g1h3",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "g1h3",
+      "quality": "Inaccuracy",
+      "eval_diff": 106,
+      "best_move": "e2e4",
+      "baseline_score": 39,
+      "user_score": -67,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1596.299,
+      "t_concepts_ms": 0.211,
+      "t_explain_ms": 693.781,
+      "t_total_ms": 2290.303,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Inaccuracy",
+      "process_result": {
+        "quality": "Inaccuracy",
+        "eval_diff": 106,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Knight moved from g1 to h3, which seems to be preparing to develop other pieces and potentially control the center of the board. However, this move is considered an inaccuracy, as it doesn't address the central tension and doesn't develop the Knight to a particularly strong square. A more central move, such as e2e4, would have been a stronger choice to start the game.",
+        "baseline_score": 39,
+        "user_score": -67
+      },
+      "engine_direct": {
+        "user_move": "g1h3",
+        "best_move": "e2e4",
+        "eval_diff": 106,
+        "quality": "Inaccuracy",
+        "engine_score": -67,
+        "baseline_score": 39
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P09",
+      "description": "mistake/inaccuracy: passive b2b3 setup",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "b2b3",
+      "quality": "Inaccuracy",
+      "eval_diff": 76,
+      "best_move": "e2e4",
+      "baseline_score": 39,
+      "user_score": -35,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1611.19,
+      "t_concepts_ms": 0.248,
+      "t_explain_ms": 793.34,
+      "t_total_ms": 2404.786,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Mistake",
+      "process_result": {
+        "quality": "Inaccuracy",
+        "eval_diff": 76,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Pawn moved from b2 to b3, a move that slightly weakens the pawn structure on the queenside. This move may be intended to prepare for potential development of other pieces or to control the c4 square, but it's not the most optimal choice. The engine suggests a better move would be to play e2e4, indicating that the current move is an inaccuracy.",
+        "baseline_score": 39,
+        "user_score": -37
+      },
+      "engine_direct": {
+        "user_move": "b2b3",
+        "best_move": "e2e4",
+        "eval_diff": 74,
+        "quality": "Inaccuracy",
+        "engine_score": -35,
+        "baseline_score": 39
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P10",
+      "description": "mistake/inaccuracy: passive g2g3 setup",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "g2g3",
+      "quality": "Good",
+      "eval_diff": 20,
+      "best_move": "e2e4",
+      "baseline_score": 39,
+      "user_score": 20,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1590.425,
+      "t_concepts_ms": 0.166,
+      "t_explain_ms": 684.02,
+      "t_total_ms": 2274.62,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Mistake",
+      "process_result": {
+        "quality": "Good",
+        "eval_diff": 20,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Pawn moved from g2 to g3, a good move that slightly controls the center and prepares to develop other pieces. This move also has the effect of slightly weakening the kingside, but it's a common move to create space for the pieces to develop. The reasoning behind this move is to create flexibility and potential for future development, rather than immediately aiming for a specific tactical goal.",
+        "baseline_score": 39,
+        "user_score": 19
+      },
+      "engine_direct": {
+        "user_move": "g2g3",
+        "best_move": "e2e4",
+        "eval_diff": 19,
+        "quality": "Good",
+        "engine_score": 20,
+        "baseline_score": 39
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P11",
+      "description": "good/excellent: classical center move e2e4",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "e2e4",
+      "quality": "Good",
+      "eval_diff": 0,
+      "best_move": "e2e4",
+      "baseline_score": 39,
+      "user_score": 39,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1603.093,
+      "t_concepts_ms": 0.182,
+      "t_explain_ms": 720.107,
+      "t_total_ms": 2323.407,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Excellent",
+      "process_result": {
+        "quality": "Good",
+        "eval_diff": 0,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Pawn has moved from e2 to e4, a good move that aims to control the center of the board and create space for the other pieces to develop. By moving the White Pawn to e4, you're also preparing to develop other pieces, such as the knights, bishops, and queen, and putting pressure on Black's position. This move is a solid choice, as it's also the engine's recommended move, indicating a strong starting position.",
+        "baseline_score": 39,
+        "user_score": 39
+      },
+      "engine_direct": {
+        "user_move": "e2e4",
+        "best_move": "e2e4",
+        "eval_diff": 0,
+        "quality": "Good",
+        "engine_score": 39,
+        "baseline_score": 39
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P12",
+      "description": "good/excellent: classical center move d2d4",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "d2d4",
+      "quality": "Good",
+      "eval_diff": 14,
+      "best_move": "e2e4",
+      "baseline_score": 39,
+      "user_score": 25,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1607.55,
+      "t_concepts_ms": 0.198,
+      "t_explain_ms": 599.776,
+      "t_total_ms": 2207.532,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Excellent",
+      "process_result": {
+        "quality": "Good",
+        "eval_diff": 14,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Pawn has moved from d2 to d4, a good move that aims to control the center of the board and create space for the pieces to develop. By playing d4, you're also preparing to develop other pieces and potentially putting pressure on Black's position. This move is a solid choice, although the engine suggests an alternative with e2e4, which could also be a viable option to consider.",
+        "baseline_score": 39,
+        "user_score": 25
+      },
+      "engine_direct": {
+        "user_move": "d2d4",
+        "best_move": "e2e4",
+        "eval_diff": 14,
+        "quality": "Good",
+        "engine_score": 25,
+        "baseline_score": 39
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P13",
+      "description": "good/excellent: developing move g1f3",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "g1f3",
+      "quality": "Good",
+      "eval_diff": 8,
+      "best_move": "e2e4",
+      "baseline_score": 39,
+      "user_score": 31,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1606.728,
+      "t_concepts_ms": 0.16,
+      "t_explain_ms": 681.372,
+      "t_total_ms": 2288.269,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Good",
+      "process_result": {
+        "quality": "Good",
+        "eval_diff": 8,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Knight has moved from g1 to f3, a good move that develops the knight and prepares to control the center of the board. By moving to f3, the White Knight supports potential future moves and puts pressure on the central squares, although the engine suggests an even stronger move with e2e4. This move is a solid choice, developing a piece and getting ready for the next stages of the game.",
+        "baseline_score": 39,
+        "user_score": 31
+      },
+      "engine_direct": {
+        "user_move": "g1f3",
+        "best_move": "e2e4",
+        "eval_diff": 8,
+        "quality": "Good",
+        "engine_score": 31,
+        "baseline_score": 39
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P14",
+      "description": "good/excellent: English opening move c2c4",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "c2c4",
+      "quality": "Good",
+      "eval_diff": 19,
+      "best_move": "e2e4",
+      "baseline_score": 39,
+      "user_score": 20,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1605.04,
+      "t_concepts_ms": 0.277,
+      "t_explain_ms": 799.854,
+      "t_total_ms": 2405.181,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Good",
+      "process_result": {
+        "quality": "Good",
+        "eval_diff": 19,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Pawn moved from c2 to c4, a good move that aims to control the center of the board and create space for the pieces to develop. By playing c4, you're also preparing to develop other pieces and potentially create a strong pawn chain in the center. This move has a solid strategic foundation, although the engine suggests an even stronger move with e2e4, which could be considered as an alternative.",
+        "baseline_score": 39,
+        "user_score": 20
+      },
+      "engine_direct": {
+        "user_move": "c2c4",
+        "best_move": "e2e4",
+        "eval_diff": 19,
+        "quality": "Good",
+        "engine_score": 20,
+        "baseline_score": 39
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P15",
+      "description": "good/excellent: developing move b1c3",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "user_move": "b1c3",
+      "quality": "Inaccuracy",
+      "eval_diff": 50,
+      "best_move": "e2e4",
+      "baseline_score": 39,
+      "user_score": -11,
+      "concept_tags": "[]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1591.627,
+      "t_concepts_ms": 0.246,
+      "t_explain_ms": 1029.323,
+      "t_total_ms": 2621.205,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "Good",
+      "process_result": {
+        "quality": "Inaccuracy",
+        "eval_diff": 50,
+        "best_move": "e2e4",
+        "concept_tags": [],
+        "explanation": "The White Knight moved from b1 to c3, developing the piece and preparing to control the center of the board. This move aims to support potential future developments and put pressure on the central squares, although it's not the most optimal choice according to the engine. The engine suggests a more centralizing move, such as e2e4, which could have been a stronger alternative.",
+        "baseline_score": 39,
+        "user_score": -11
+      },
+      "engine_direct": {
+        "user_move": "b1c3",
+        "best_move": "e2e4",
+        "eval_diff": 50,
+        "quality": "Inaccuracy",
+        "engine_score": -11,
+        "baseline_score": 39
+      },
+      "concept_tags_independent": []
+    },
+    {
+      "run_index": 1,
+      "id": "P16",
+      "description": "tactical motif: side to move is in check and must respond",
+      "fen": "4k3/8/8/8/8/8/4q3/4K3 w - - 0 1",
+      "user_move": "e1e2",
+      "quality": "Good",
+      "eval_diff": 0,
+      "best_move": "e1e2",
+      "baseline_score": 0,
+      "user_score": 0,
+      "concept_tags": "[\"King in Check\", \"Hanging Piece (King on e1)\"]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1589.275,
+      "t_concepts_ms": 0.118,
+      "t_explain_ms": 838.455,
+      "t_total_ms": 2427.855,
+      "error": "",
+      "expected_concepts": [
+        "King in Check"
+      ],
+      "expected_quality": "Good",
+      "process_result": {
+        "quality": "Good",
+        "eval_diff": 0,
+        "best_move": "e1e2",
+        "concept_tags": [
+          "King in Check",
+          "Hanging Piece (King on e1)"
+        ],
+        "explanation": "The White King moved from e1 to e2, a good move that aims to get the king to a safer position. By moving to e2, the White King is removing itself from a potential check, which is a sensible decision to prioritize the king's safety. This move is in line with the engine's recommended move, indicating a solid choice.",
+        "baseline_score": 0,
+        "user_score": 0
+      },
+      "engine_direct": {
+        "user_move": "e1e2",
+        "best_move": "e1e2",
+        "eval_diff": 0,
+        "quality": "Good",
+        "engine_score": 0,
+        "baseline_score": 0
+      },
+      "concept_tags_independent": [
+        "King in Check",
+        "Hanging Piece (King on e1)"
+      ]
+    },
+    {
+      "run_index": 1,
+      "id": "P17",
+      "description": "tactical motif: pinned bishop on e4 for side to move",
+      "fen": "4k3/8/8/8/4b3/8/8/4R3 b - - 0 1",
+      "user_move": "e8d8",
+      "quality": "Unknown",
+      "eval_diff": 0,
+      "best_move": "?",
+      "baseline_score": 0,
+      "user_score": 0,
+      "concept_tags": "[\"Endgame Phase\", \"Pinned Piece on e4\", \"Hanging Piece (Bishop on e4)\"]",
+      "explanation_source": "llm",
+      "t_engine_ms": 4950.626,
+      "t_concepts_ms": 0.103,
+      "t_explain_ms": 565.543,
+      "t_total_ms": 5516.281,
+      "error": "",
+      "expected_concepts": [
+        "Pinned Piece on e4"
+      ],
+      "expected_quality": "Good",
+      "process_result": {
+        "quality": "Unknown",
+        "eval_diff": 0,
+        "best_move": "?",
+        "concept_tags": [
+          "Endgame Phase",
+          "Pinned Piece on e4",
+          "Hanging Piece (Bishop on e4)"
+        ],
+        "explanation": "The Black King moved from e8 to d8, potentially aiming to escape the center of the board and find a safer position. This move could be an attempt to reduce the king's exposure to potential attacks. By moving to d8, the Black King may be trying to create space to maneuver and respond to future developments on the board.",
+        "baseline_score": 0,
+        "user_score": 0
+      },
+      "engine_direct": {
+        "quality": "Unknown",
+        "eval_diff": 0,
+        "best_move": "?",
+        "user_move": "e8d8",
+        "baseline_score": 0,
+        "engine_score": 0
+      },
+      "concept_tags_independent": [
+        "Endgame Phase",
+        "Pinned Piece on e4",
+        "Hanging Piece (Bishop on e4)"
+      ]
+    },
+    {
+      "run_index": 1,
+      "id": "P18",
+      "description": "tactical motif: fork opportunity by white knight on d6",
+      "fen": "4k3/5q2/3N4/8/8/8/8/4K3 w - - 0 1",
+      "user_move": "d6f7",
+      "quality": "Unknown",
+      "eval_diff": 0,
+      "best_move": "?",
+      "baseline_score": 0,
+      "user_score": 0,
+      "concept_tags": "[\"Fork Opportunity (Knight on d6)\"]",
+      "explanation_source": "llm",
+      "t_engine_ms": 4860.188,
+      "t_concepts_ms": 0.131,
+      "t_explain_ms": 672.349,
+      "t_total_ms": 5532.677,
+      "error": "",
+      "expected_concepts": [
+        "Fork Opportunity (Knight on d6)"
+      ],
+      "expected_quality": "Excellent",
+      "process_result": {
+        "quality": "Unknown",
+        "eval_diff": 0,
+        "best_move": "?",
+        "concept_tags": [
+          "Fork Opportunity (Knight on d6)"
+        ],
+        "explanation": "The White Knight moved from d6 to f7, which seems to be a defensive maneuver, potentially aiming to support other pieces or prepare for future developments. This move may be intended to safeguard the knight from potential attacks or create space for other pieces to move. By moving to f7, the White Knight is repositioning itself, but the actual impact of this move is still to be determined.",
+        "baseline_score": 0,
+        "user_score": 0
+      },
+      "engine_direct": {
+        "quality": "Unknown",
+        "eval_diff": 0,
+        "best_move": "?",
+        "user_move": "d6f7",
+        "baseline_score": 0,
+        "engine_score": 0
+      },
+      "concept_tags_independent": [
+        "Fork Opportunity (Knight on d6)"
+      ]
+    },
+    {
+      "run_index": 1,
+      "id": "P19",
+      "description": "tactical motif: hanging white queen on d4 (attacked and undefended)",
+      "fen": "3r2k1/8/8/8/3Q4/8/8/6K1 w - - 0 1",
+      "user_move": "d4d8",
+      "quality": "Good",
+      "eval_diff": 0,
+      "best_move": "d4d8",
+      "baseline_score": 10000,
+      "user_score": 10000,
+      "concept_tags": "[\"Hanging Piece (Queen on d4)\"]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1593.634,
+      "t_concepts_ms": 0.108,
+      "t_explain_ms": 685.514,
+      "t_total_ms": 2279.264,
+      "error": "",
+      "expected_concepts": [
+        "Hanging Piece (Queen on d4)"
+      ],
+      "expected_quality": "Good",
+      "process_result": {
+        "quality": "Good",
+        "eval_diff": 0,
+        "best_move": "d4d8",
+        "concept_tags": [
+          "Hanging Piece (Queen on d4)"
+        ],
+        "explanation": "The White Queen moved from d4 to d8, a good move that aims to bring the queen to a safer position and potentially put pressure on the opponent's position. By moving to d8, the White Queen is relocating to a more secure square, avoiding potential attacks. This move seems to be a prudent decision, taking into account the queen's previous vulnerability on d4.",
+        "baseline_score": 10000,
+        "user_score": 10000
+      },
+      "engine_direct": {
+        "user_move": "d4d8",
+        "best_move": "d4d8",
+        "eval_diff": 0,
+        "quality": "Good",
+        "engine_score": 10000,
+        "baseline_score": 10000
+      },
+      "concept_tags_independent": [
+        "Hanging Piece (Queen on d4)"
+      ]
+    },
+    {
+      "run_index": 1,
+      "id": "P20",
+      "description": "tactical motif: center tension with opposing center pawns",
+      "fen": "rnbqkbnr/ppp2ppp/8/3pp3/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+      "user_move": "e4d5",
+      "quality": "Inaccuracy",
+      "eval_diff": 128,
+      "best_move": "d4e5",
+      "baseline_score": 161,
+      "user_score": 33,
+      "concept_tags": "[\"Center Tension\", \"Hanging Piece (Pawn on e4)\"]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1599.681,
+      "t_concepts_ms": 0.248,
+      "t_explain_ms": 860.461,
+      "t_total_ms": 2460.397,
+      "error": "",
+      "expected_concepts": [
+        "Center Tension"
+      ],
+      "expected_quality": "Good",
+      "process_result": {
+        "quality": "Inaccuracy",
+        "eval_diff": 128,
+        "best_move": "d4e5",
+        "concept_tags": [
+          "Center Tension",
+          "Hanging Piece (Pawn on e4)"
+        ],
+        "explanation": "The White Pawn moved from e4 to d5, which appears to be an attempt to challenge Black's control of the center. However, this move is considered an inaccuracy, as it may have been more effective to play d4e5, putting pressure on the center and gaining a strategic advantage. By moving the White Pawn to d5, the student may have inadvertently created a weakness, but in this case, the move doesn't directly relate to the tactical tags of Center Tension or Hanging Piece.",
+        "baseline_score": 161,
+        "user_score": 33
+      },
+      "engine_direct": {
+        "user_move": "e4d5",
+        "best_move": "d4e5",
+        "eval_diff": 128,
+        "quality": "Inaccuracy",
+        "engine_score": 33,
+        "baseline_score": 161
+      },
+      "concept_tags_independent": [
+        "Center Tension",
+        "Hanging Piece (Pawn on e4)"
+      ]
+    },
+    {
+      "run_index": 1,
+      "id": "P21",
+      "description": "positional/endgame: rook ending king improvement",
+      "fen": "8/8/8/8/8/4k3/8/R3K3 w Q - 0 1",
+      "user_move": "e1f1",
+      "quality": "Blunder",
+      "eval_diff": 9244,
+      "best_move": "a1d1",
+      "baseline_score": 10000,
+      "user_score": 756,
+      "concept_tags": "[\"Endgame Phase\"]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1597.742,
+      "t_concepts_ms": 0.091,
+      "t_explain_ms": 695.657,
+      "t_total_ms": 2293.498,
+      "error": "",
+      "expected_concepts": [
+        "Endgame Phase"
+      ],
+      "expected_quality": "Good",
+      "process_result": {
+        "quality": "Blunder",
+        "eval_diff": 9244,
+        "best_move": "a1d1",
+        "concept_tags": [
+          "Endgame Phase"
+        ],
+        "explanation": "The White King was moved from e1 to f1, a blunder that appears to be a misstep in the Endgame Phase. This move seems to be an attempt to potentially escape potential checks or create space, but it actually weakens the king's position. By moving to f1, the White King has reduced its safety and exposed itself to potential attacks, which is not a desirable outcome in this critical phase of the game.",
+        "baseline_score": 10000,
+        "user_score": 756
+      },
+      "engine_direct": {
+        "user_move": "e1f1",
+        "best_move": "a1d1",
+        "eval_diff": 9244,
+        "quality": "Blunder",
+        "engine_score": 756,
+        "baseline_score": 10000
+      },
+      "concept_tags_independent": [
+        "Endgame Phase"
+      ]
+    },
+    {
+      "run_index": 1,
+      "id": "P22",
+      "description": "positional/endgame: king and pawn consolidation",
+      "fen": "8/8/8/3k4/8/8/3P4/4K3 w - - 0 1",
+      "user_move": "d2d3",
+      "quality": "Good",
+      "eval_diff": 0,
+      "best_move": "d2d3",
+      "baseline_score": 0,
+      "user_score": 0,
+      "concept_tags": "[\"Endgame Phase\"]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1595.496,
+      "t_concepts_ms": 0.13,
+      "t_explain_ms": 624.248,
+      "t_total_ms": 2219.883,
+      "error": "",
+      "expected_concepts": [
+        "Endgame Phase"
+      ],
+      "expected_quality": "Good",
+      "process_result": {
+        "quality": "Good",
+        "eval_diff": 0,
+        "best_move": "d2d3",
+        "concept_tags": [
+          "Endgame Phase"
+        ],
+        "explanation": "The White Pawn moved from d2 to d3, a good move that supports the center and prepares for potential future developments. By playing d2d3, you're gaining more control over the central squares and creating space for your pieces to maneuver. This move is a solid choice, as it's also the engine's recommended move, indicating a strong foundation for the position.",
+        "baseline_score": 0,
+        "user_score": 0
+      },
+      "engine_direct": {
+        "user_move": "d2d3",
+        "best_move": "d2d3",
+        "eval_diff": 0,
+        "quality": "Good",
+        "engine_score": 0,
+        "baseline_score": 0
+      },
+      "concept_tags_independent": [
+        "Endgame Phase"
+      ]
+    },
+    {
+      "run_index": 1,
+      "id": "P23",
+      "description": "positional/endgame: king activation in simplified position",
+      "fen": "8/8/8/8/3k4/8/3P4/4K3 w - - 0 1",
+      "user_move": "e1e2",
+      "quality": "Good",
+      "eval_diff": 0,
+      "best_move": "e1e2",
+      "baseline_score": 0,
+      "user_score": 0,
+      "concept_tags": "[\"Endgame Phase\"]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1593.687,
+      "t_concepts_ms": 0.091,
+      "t_explain_ms": 671.908,
+      "t_total_ms": 2265.694,
+      "error": "",
+      "expected_concepts": [
+        "Endgame Phase"
+      ],
+      "expected_quality": "Good",
+      "process_result": {
+        "quality": "Good",
+        "eval_diff": 0,
+        "best_move": "e1e2",
+        "concept_tags": [
+          "Endgame Phase"
+        ],
+        "explanation": "The White King moved from e1 to e2, a good move that aims to centralize the king and potentially support other pieces. By moving to e2, the White King gains more mobility and puts itself in a better position to influence the center of the board. This move is a solid choice, as confirmed by the engine's best move suggestion, and it helps to set up for the next phase of the game.",
+        "baseline_score": 0,
+        "user_score": 0
+      },
+      "engine_direct": {
+        "user_move": "e1e2",
+        "best_move": "e1e2",
+        "eval_diff": 0,
+        "quality": "Good",
+        "engine_score": 0,
+        "baseline_score": 0
+      },
+      "concept_tags_independent": [
+        "Endgame Phase"
+      ]
+    },
+    {
+      "run_index": 1,
+      "id": "P24",
+      "description": "positional/general: quiet bishop retreat in middlegame (quality may vary)",
+      "fen": "r1bq1rk1/pp1n1ppp/2p1pn2/2bp4/2B5/2NP1NP1/PPQ1PPBP/R1B2RK1 w - - 0 8",
+      "user_move": "c4b3",
+      "quality": "Good",
+      "eval_diff": 37,
+      "best_move": "d3d4",
+      "baseline_score": 468,
+      "user_score": 431,
+      "concept_tags": "[\"Pinned Piece on f2\"]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1604.734,
+      "t_concepts_ms": 0.251,
+      "t_explain_ms": 637.537,
+      "t_total_ms": 2242.532,
+      "error": "",
+      "expected_concepts": [],
+      "expected_quality": "",
+      "process_result": {
+        "quality": "Good",
+        "eval_diff": 37,
+        "best_move": "d3d4",
+        "concept_tags": [
+          "Pinned Piece on f2"
+        ],
+        "explanation": "The White Bishop has been moved from c4 to b3, a good move that aims to develop the piece and put pressure on the opponent's position. By moving to b3, the White Bishop is now exerting influence on the kingside and preparing to potentially develop other pieces. This move seems to be part of a larger strategic plan, and it will be interesting to see how the game unfolds from here.",
+        "baseline_score": 468,
+        "user_score": 431
+      },
+      "engine_direct": {
+        "user_move": "c4b3",
+        "best_move": "d3d4",
+        "eval_diff": 37,
+        "quality": "Good",
+        "engine_score": 431,
+        "baseline_score": 468
+      },
+      "concept_tags_independent": [
+        "Pinned Piece on f2"
+      ]
+    },
+    {
+      "run_index": 1,
+      "id": "P25",
+      "description": "positional/endgame: king improvement in pawn ending",
+      "fen": "8/2p5/3p4/3P4/2P5/2k5/8/4K3 w - - 0 1",
+      "user_move": "e1d1",
+      "quality": "Blunder",
+      "eval_diff": 8656,
+      "best_move": "c4c5",
+      "baseline_score": -6122,
+      "user_score": -10000,
+      "concept_tags": "[\"Endgame Phase\", \"Hanging Piece (Pawn on c4)\"]",
+      "explanation_source": "llm",
+      "t_engine_ms": 1603.163,
+      "t_concepts_ms": 0.114,
+      "t_explain_ms": 754.358,
+      "t_total_ms": 2357.643,
+      "error": "",
+      "expected_concepts": [
+        "Endgame Phase"
+      ],
+      "expected_quality": "Good",
+      "process_result": {
+        "quality": "Blunder",
+        "eval_diff": 8656,
+        "best_move": "c4c5",
+        "concept_tags": [
+          "Endgame Phase",
+          "Hanging Piece (Pawn on c4)"
+        ],
+        "explanation": "The White King moved from e1 to d1, which appears to be a blunder as it doesn't address the immediate issue of the hanging Pawn on c4. This move seems to be a misguided attempt to reposition the King, but it fails to address the more pressing concern of protecting the vulnerable Pawn. By moving the King to d1, the student has not improved their position, and a better move would have been to focus on the Pawn on c4.",
+        "baseline_score": -1344,
+        "user_score": -10000
+      },
+      "engine_direct": {
+        "user_move": "e1d1",
+        "best_move": "c4c5",
+        "eval_diff": 3878,
+        "quality": "Blunder",
+        "engine_score": -10000,
+        "baseline_score": -6122
+      },
+      "concept_tags_independent": [
+        "Endgame Phase",
+        "Hanging Piece (Pawn on c4)"
+      ]
+    }
+  ]
+}

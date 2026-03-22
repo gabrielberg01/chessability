@@ -1,0 +1,245 @@
+[
+  {
+    "id": "P01",
+    "description": "blunder-level: weak king-side pawn move f2f3 from starting position",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "f2f3",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Blunder"
+  },
+  {
+    "id": "P02",
+    "description": "blunder-level: weak flank pawn move g2g4 from starting position",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "g2g4",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Blunder"
+  },
+  {
+    "id": "P03",
+    "description": "blunder-level: overextended f-pawn thrust f2f4 from starting position",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "f2f4",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Blunder"
+  },
+  {
+    "id": "P04",
+    "description": "blunder-level/illegal: move from empty square a3a4",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "a3a4",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Illegal"
+  },
+  {
+    "id": "P05",
+    "description": "blunder-level/illegal: king move into own pawn e1e2",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "e1e2",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Illegal"
+  },
+  {
+    "id": "P06",
+    "description": "mistake/inaccuracy: slow edge pawn a2a3",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "a2a3",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Inaccuracy"
+  },
+  {
+    "id": "P07",
+    "description": "mistake/inaccuracy: slow edge pawn h2h3",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "h2h3",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Inaccuracy"
+  },
+  {
+    "id": "P08",
+    "description": "mistake/inaccuracy: knight to rim g1h3",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "g1h3",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Inaccuracy"
+  },
+  {
+    "id": "P09",
+    "description": "mistake/inaccuracy: passive b2b3 setup",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "b2b3",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Mistake"
+  },
+  {
+    "id": "P10",
+    "description": "mistake/inaccuracy: passive g2g3 setup",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "g2g3",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Mistake"
+  },
+  {
+    "id": "P11",
+    "description": "good/excellent: classical center move e2e4",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "e2e4",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Excellent"
+  },
+  {
+    "id": "P12",
+    "description": "good/excellent: classical center move d2d4",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "d2d4",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Excellent"
+  },
+  {
+    "id": "P13",
+    "description": "good/excellent: developing move g1f3",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "g1f3",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Good"
+  },
+  {
+    "id": "P14",
+    "description": "good/excellent: English opening move c2c4",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "c2c4",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Good"
+  },
+  {
+    "id": "P15",
+    "description": "good/excellent: developing move b1c3",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "user_move": "b1c3",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": "Good"
+  },
+  {
+    "id": "P16",
+    "description": "tactical motif: side to move is in check and must respond",
+    "fen": "4k3/8/8/8/8/8/4q3/4K3 w - - 0 1",
+    "user_move": "e1e2",
+    "is_ai_move": false,
+    "expected_concepts": [
+      "King in Check"
+    ],
+    "expected_quality": "Good"
+  },
+  {
+    "id": "P17",
+    "description": "tactical motif: pinned bishop on e4 for side to move",
+    "fen": "4k3/8/8/8/4b3/8/8/4R3 b - - 0 1",
+    "user_move": "e8d8",
+    "is_ai_move": false,
+    "expected_concepts": [
+      "Pinned Piece on e4"
+    ],
+    "expected_quality": "Good"
+  },
+  {
+    "id": "P18",
+    "description": "tactical motif: fork opportunity by white knight on d6",
+    "fen": "4k3/5q2/3N4/8/8/8/8/4K3 w - - 0 1",
+    "user_move": "d6f7",
+    "is_ai_move": false,
+    "expected_concepts": [
+      "Fork Opportunity (Knight on d6)"
+    ],
+    "expected_quality": "Excellent"
+  },
+  {
+    "id": "P19",
+    "description": "tactical motif: hanging white queen on d4 (attacked and undefended)",
+    "fen": "3r2k1/8/8/8/3Q4/8/8/6K1 w - - 0 1",
+    "user_move": "d4d8",
+    "is_ai_move": false,
+    "expected_concepts": [
+      "Hanging Piece (Queen on d4)"
+    ],
+    "expected_quality": "Good"
+  },
+  {
+    "id": "P20",
+    "description": "tactical motif: center tension with opposing center pawns",
+    "fen": "rnbqkbnr/ppp2ppp/8/3pp3/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+    "user_move": "e4d5",
+    "is_ai_move": false,
+    "expected_concepts": [
+      "Center Tension"
+    ],
+    "expected_quality": "Good"
+  },
+  {
+    "id": "P21",
+    "description": "positional/endgame: rook ending king improvement",
+    "fen": "8/8/8/8/8/4k3/8/R3K3 w Q - 0 1",
+    "user_move": "e1f1",
+    "is_ai_move": false,
+    "expected_concepts": [
+      "Endgame Phase"
+    ],
+    "expected_quality": "Good"
+  },
+  {
+    "id": "P22",
+    "description": "positional/endgame: king and pawn consolidation",
+    "fen": "8/8/8/3k4/8/8/3P4/4K3 w - - 0 1",
+    "user_move": "d2d3",
+    "is_ai_move": false,
+    "expected_concepts": [
+      "Endgame Phase"
+    ],
+    "expected_quality": "Good"
+  },
+  {
+    "id": "P23",
+    "description": "positional/endgame: king activation in simplified position",
+    "fen": "8/8/8/8/3k4/8/3P4/4K3 w - - 0 1",
+    "user_move": "e1e2",
+    "is_ai_move": false,
+    "expected_concepts": [
+      "Endgame Phase"
+    ],
+    "expected_quality": "Good"
+  },
+  {
+    "id": "P24",
+    "description": "positional/general: quiet bishop retreat in middlegame (quality may vary)",
+    "fen": "r1bq1rk1/pp1n1ppp/2p1pn2/2bp4/2B5/2NP1NP1/PPQ1PPBP/R1B2RK1 w - - 0 8",
+    "user_move": "c4b3",
+    "is_ai_move": false,
+    "expected_concepts": [],
+    "expected_quality": ""
+  },
+  {
+    "id": "P25",
+    "description": "positional/endgame: king improvement in pawn ending",
+    "fen": "8/2p5/3p4/3P4/2P5/2k5/8/4K3 w - - 0 1",
+    "user_move": "e1d1",
+    "is_ai_move": false,
+    "expected_concepts": [
+      "Endgame Phase"
+    ],
+    "expected_quality": "Good"
+  }
+]

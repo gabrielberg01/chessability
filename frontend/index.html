@@ -1,0 +1,2084 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chessability</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+        
+        .board-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .board-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .rank-labels {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            padding-right: 10px;
+            font-weight: bold;
+            font-size: 0.9em;
+            text-align: right;
+        }
+        
+        .rank-labels div {
+            height: 12.5%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        
+        #board {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 0;
+            width: 100%;
+            aspect-ratio: 1;
+            background: #f0f0f0;
+            border: 2px solid #333;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .file-labels {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 5px;
+            padding-left: 40px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .file-labels span {
+            width: 12.5%;
+            text-align: center;
+        }
+        
+        .square {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5em;
+            cursor: pointer;
+            user-select: none;
+            border: 1px solid #ccc;
+            transition: all 0.2s ease;
+            position: relative;
+            line-height: 1;
+        }
+        
+        .square .white-piece {
+            color: transparent;
+            -webkit-text-stroke: 0.3px white;
+            text-shadow: 
+                -0.5px -0.5px 1px rgba(0,0,0,0.3),
+                0.5px -0.5px 1px rgba(0,0,0,0.3),
+                -0.5px 0.5px 1px rgba(0,0,0,0.3),
+                0.5px 0.5px 1px rgba(0,0,0,0.3);
+            font-weight: bold;
+        }
+        
+        .square .black-piece {
+            color: transparent;
+            -webkit-text-stroke: 0.3px black;
+            font-weight: bold;
+        }
+        
+        .square.light {
+            background: #f0d9b5;
+        }
+        
+        .square.dark {
+            background: #baca44;
+        }
+        
+        .square:hover {
+            opacity: 0.8;
+        }
+        
+        .square.selected {
+            background: #baca44 !important;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .square.hint {
+            border: 3px solid gold;
+            box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .sidebar h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+        
+        .sidebar h3 {
+            color: #333;
+            margin: 15px 0 10px 0;
+            font-size: 0.95em;
+            font-weight: 600;
+        }
+        
+        .section {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .captured-pieces {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            min-height: 40px;
+        }
+        
+        .captured-pieces h4 {
+            font-size: 0.85em;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .captured-pieces .pieces {
+            font-size: 1.5em;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            flex: 1;
+            padding: 10px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button.mode-btn.active {
+            background: #764ba2;
+            box-shadow: 0 0 10px rgba(118, 75, 162, 0.5);
+        }
+        
+        button.secondary-btn {
+            background: #764ba2;
+        }
+        
+        button.secondary-btn:hover {
+            background: #6a3e95;
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.9em;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .analysis-box {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 0.85em;
+            min-height: 80px;
+        }
+        
+        .analysis-box h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        
+        .analysis-box p {
+            color: #555;
+            margin: 5px 0;
+            line-height: 1.4;
+        }
+        
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-size: 0.85em;
+            text-align: center;
+        }
+        
+        .status.error {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .status.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status.info {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .move-history {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            max-height: 150px;
+            overflow-y: auto;
+            color: #555;
+            font-family: monospace;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .modal-content h2 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        
+        .modal-content input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        
+        .modal-content input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .modal-buttons button {
+            flex: 1;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        :root {
+            --bg-ink: #112018;
+            --bg-deep: #1d3327;
+            --panel: rgba(253, 249, 241, 0.92);
+            --panel-strong: #fffaf0;
+            --line: rgba(31, 48, 38, 0.12);
+            --accent: #a66a2c;
+            --accent-strong: #7a4714;
+            --forest: #274a3a;
+            --text-main: #1f2c23;
+            --text-soft: #5b665f;
+            --shadow-soft: 0 18px 50px rgba(12, 22, 17, 0.18);
+            --shadow-card: 0 12px 30px rgba(16, 28, 22, 0.12);
+        }
+
+        body {
+            font-family: 'Space Grotesk', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(221, 173, 95, 0.18), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(93, 139, 111, 0.18), transparent 24%),
+                linear-gradient(135deg, #13241b 0%, #1d3327 42%, #0f1b15 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1320px;
+            grid-template-columns: minmax(0, 1fr) 340px;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .board-container,
+        .sidebar {
+            background: var(--panel);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 22px;
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(18px);
+        }
+
+        .board-container {
+            padding: 24px;
+            gap: 16px;
+        }
+
+        .sidebar {
+            padding: 22px;
+            max-height: none;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .board-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+
+        .eyebrow,
+        .sidebar-kicker {
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent-strong);
+        }
+
+        .board-title,
+        .sidebar h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.3rem;
+            line-height: 0.95;
+            color: var(--forest);
+            margin: 4px 0 6px;
+        }
+
+        .board-subtitle,
+        .sidebar-head p {
+            color: var(--text-soft);
+            font-size: 0.92rem;
+            line-height: 1.5;
+            max-width: 520px;
+        }
+
+        .sidebar-head {
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .meta-strip {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(110px, 1fr));
+            gap: 10px;
+            min-width: 250px;
+        }
+
+        .meta-chip {
+            background: rgba(255, 250, 240, 0.88);
+            border: 1px solid rgba(166, 106, 44, 0.16);
+            border-radius: 14px;
+            padding: 10px 12px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .meta-chip span {
+            display: block;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-soft);
+            margin-bottom: 4px;
+        }
+
+        .meta-chip strong {
+            display: block;
+            color: var(--forest);
+            font-size: 0.98rem;
+        }
+
+        #board {
+            background: #1b2b22;
+            border: 10px solid #4d3723;
+            border-radius: 16px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12), 0 18px 35px rgba(16, 26, 19, 0.18);
+        }
+
+        .square {
+            border: none;
+        }
+
+        .square span {
+            font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Arial Unicode MS', sans-serif;
+        }
+
+        .square.light {
+            background: #ead8b7;
+        }
+
+        .square.dark {
+            background: #79935f;
+        }
+
+        .square.selected {
+            background: #d7b56d !important;
+            box-shadow: inset 0 0 0 3px rgba(90, 54, 16, 0.28);
+        }
+
+        .square.hint {
+            border: 3px solid #ffd67a;
+            box-shadow: inset 0 0 0 2px rgba(122, 71, 20, 0.35), 0 0 14px rgba(255, 214, 122, 0.45);
+        }
+
+        .rank-labels,
+        .file-labels {
+            color: rgba(255, 250, 240, 0.92);
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+        }
+
+        .captured-pieces {
+            background: rgba(255, 250, 240, 0.9);
+            border: 1px solid rgba(166, 106, 44, 0.14);
+            border-left: 4px solid var(--accent);
+            border-radius: 14px;
+            min-height: 58px;
+        }
+
+        .capture-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .captured-pieces h4 {
+            color: var(--forest);
+            margin-bottom: 0;
+        }
+
+        .capture-total {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: rgba(39, 74, 58, 0.08);
+            color: var(--forest);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .section {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-tight {
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .sidebar h3 {
+            color: var(--forest);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        button {
+            background: linear-gradient(135deg, #2e5442 0%, #3a684f 100%);
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 8px 18px rgba(29, 51, 39, 0.16);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #355f4c 0%, #44755a 100%);
+            box-shadow: 0 10px 20px rgba(29, 51, 39, 0.22);
+        }
+
+        button.secondary-btn,
+        button.mode-btn.active {
+            background: linear-gradient(135deg, #a66a2c 0%, #c0823e 100%);
+        }
+
+        button.secondary-btn:hover,
+        button.mode-btn.active:hover {
+            background: linear-gradient(135deg, #b77734 0%, #cb8b44 100%);
+        }
+
+        select,
+        .modal-content input {
+            border-radius: 12px;
+            border: 1px solid rgba(31, 48, 38, 0.12);
+            font-family: inherit;
+        }
+
+        .analysis-box,
+        .move-history,
+        .status {
+            border-radius: 16px;
+        }
+
+        .analysis-box {
+            background: linear-gradient(180deg, rgba(255, 250, 240, 0.95), rgba(248, 242, 231, 0.92));
+            border: 1px solid rgba(166, 106, 44, 0.12);
+            border-left: none;
+            min-height: 160px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .analysis-empty h4,
+        .analysis-card-header h4 {
+            color: var(--forest);
+            margin-bottom: 8px;
+        }
+
+        .analysis-empty p {
+            color: var(--text-soft);
+            line-height: 1.5;
+        }
+
+        .analysis-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .analysis-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0;
+        }
+
+        .analysis-tag,
+        .source-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(39, 74, 58, 0.08);
+            color: var(--forest);
+            font-size: 0.74rem;
+            font-weight: 600;
+        }
+
+        .analysis-fen {
+            margin: 8px 0 10px;
+            padding: 10px 12px;
+            background: rgba(17, 32, 24, 0.04);
+            border-radius: 12px;
+        }
+
+        .analysis-fen span {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-soft);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .analysis-fen code {
+            display: block;
+            white-space: normal;
+            word-break: break-all;
+            font-size: 0.76rem;
+            color: var(--text-main);
+        }
+
+        .analysis-copy {
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 12px;
+            max-height: 260px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(122, 71, 20, 0.55) rgba(17, 32, 24, 0.08);
+        }
+
+        .analysis-copy::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .analysis-copy::-webkit-scrollbar-track {
+            background: rgba(17, 32, 24, 0.08);
+            border-radius: 999px;
+        }
+
+        .analysis-copy::-webkit-scrollbar-thumb {
+            background: rgba(122, 71, 20, 0.55);
+            border-radius: 999px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .analysis-copy::-webkit-scrollbar-thumb:hover {
+            background: rgba(122, 71, 20, 0.75);
+        }
+
+        .status {
+            text-align: left;
+            border: 1px solid transparent;
+            min-height: 43px;
+            display: flex;
+            align-items: center;
+        }
+
+        .status:empty {
+            display: none;
+        }
+
+        .status.error {
+            border-color: rgba(198, 40, 40, 0.12);
+        }
+
+        .status.success {
+            border-color: rgba(46, 125, 50, 0.12);
+        }
+
+        .status.info {
+            border-color: rgba(21, 101, 192, 0.12);
+        }
+
+        .move-history {
+            background: rgba(255, 250, 240, 0.84);
+            border: 1px solid rgba(166, 106, 44, 0.12);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .history-empty {
+            color: var(--text-soft);
+            font-style: italic;
+        }
+
+        .history-row {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .history-index {
+            color: var(--accent-strong);
+            font-weight: 700;
+        }
+
+        .history-pair {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .history-move {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 9px;
+            border-radius: 999px;
+            background: rgba(39, 74, 58, 0.08);
+            font-size: 0.82rem;
+            color: var(--forest);
+        }
+
+        .modal-content {
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: var(--shadow-soft);
+        }
+
+        @media (max-width: 980px) {
+            body {
+                padding: 14px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                max-height: none;
+                height: auto;
+            }
+
+            .board-header {
+                flex-direction: column;
+            }
+
+            .meta-strip {
+                width: 100%;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+    <body>
+        <div class="container">
+            <div class="board-container">
+                <div class="board-header">
+                    <div class="board-title-wrap">
+                        <div class="eyebrow">Dynamic AI Chess Coach</div>
+                        <h1 class="board-title">Chessability</h1>
+                        <p class="board-subtitle">Turn raw engine scores into understandable coaching.</p>
+                    </div>
+                    <div class="meta-strip">
+                        <div class="meta-chip">
+                            <span>Mode</span>
+                            <strong id="modeBadge">Analyze</strong>
+                        </div>
+                        <div class="meta-chip">
+                            <span>Turn</span>
+                            <strong id="turnBadge">White</strong>
+                        </div>
+                        <div class="meta-chip">
+                            <span>View</span>
+                            <strong id="orientationBadge">White</strong>
+                        </div>
+                        <div class="meta-chip">
+                            <span>Moves</span>
+                            <strong id="moveCountBadge">0</strong>
+                        </div>
+                    </div>
+                </div>
+                <div id="whiteCaptures" class="captured-pieces">
+                    <div class="capture-header">
+                        <h4>Pieces Captured by AI</h4>
+                        <span id="whiteCaptureCount" class="capture-total">0</span>
+                    </div>
+                    <div class="pieces"></div>
+                </div>
+                <div class="board-wrapper">
+                <div class="rank-labels">
+                    <div>8</div><div>7</div><div>6</div><div>5</div><div>4</div><div>3</div><div>2</div><div>1</div>
+                </div>
+                <div id="board"></div>
+            </div>
+                <div class="file-labels">
+                    <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+                </div>
+                <div id="blackCaptures" class="captured-pieces">
+                    <div class="capture-header">
+                        <h4>Pieces Captured by You</h4>
+                        <span id="blackCaptureCount" class="capture-total">0</span>
+                    </div>
+                    <div class="pieces"></div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-head">
+                    <div class="sidebar-kicker">Coach Console</div>
+                    <h2>Chessability</h2>
+                    <p>Grounded analysis and coaching tools, all in one place.</p>
+                </div>
+                
+                <div class="section">
+                    <h3>Game Mode</h3>
+                <div class="button-group">
+                    <button class="mode-btn active" data-mode="analyze" onclick="setPlayMode('analyze', 'white')">Analyze</button>
+                    <button class="mode-btn" data-mode="play_vs_ai" onclick="randomAIMode()">vs AI</button>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Skill Level</h3>
+                <select id="skillLevel" onchange="setSkillLevel(this.value)">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate" selected>Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+            
+            <div class="section">
+                <h3>Controls</h3>
+                <div class="button-group">
+                    <button onclick="getHint()">Hint</button>
+                    <button onclick="undoMove()">Undo</button>
+                    <button onclick="resetGame()" class="secondary-btn">New Game</button>
+                    <button onclick="toggleBoardOrientation()" class="secondary-btn">Switch Board</button>
+                </div>
+                <button id="voiceInputBtn" onclick="toggleVoiceInput()" style="width: 100%; margin-top: 8px; padding: 10px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1em; font-weight: bold;">Speak Move</button>
+                <div id="voiceInputStatus" style="display: none; margin-top: 8px; padding: 8px; background: #f0f0f0; border-radius: 4px; text-align: center; font-size: 0.9em;"></div>
+            </div>
+            
+                <div class="section">
+                    <h3>Analysis</h3>
+                    <div class="button-group">
+                        <button onclick="analyzeLastMove()" class="secondary-btn">My Last Move</button>
+                        <button onclick="explainAIMove()" class="secondary-btn">AI's Last Move</button>
+                    </div>
+                <div class="button-group" style="margin-top: 8px;">
+                    <button onclick="analyzePosition()" class="secondary-btn">Position Overview</button>
+                    <button onclick="analyzeTactics()" class="secondary-btn">Tactical Threats</button>
+                    <button onclick="analyzeStrategy()" class="secondary-btn">Strategic Plans</button>
+                </div>
+                </div>
+            
+            <div class="section">
+                <h3>Position</h3>
+                <button onclick="openFenModal()" class="secondary-btn">Load FEN</button>
+                <button onclick="openBoardImagePicker()" class="secondary-btn" style="margin-top: 8px;">Analyze Board Photo</button>
+                <input id="boardImageInput" type="file" accept="image/png,image/jpeg,image/webp" style="display: none;" onchange="analyzeBoardImageFromFile(event)">
+            </div>
+            
+                <div id="analysis" class="analysis-box">
+                    <div class="analysis-empty">
+                        <h4>Ready to Analyze</h4>
+                        <p>Make a move or use one of the analysis actions to generate coaching.</p>
+                    </div>
+                </div>
+                <div id="status" class="status"></div>
+                <div class="section section-tight">
+                    <h3>Move Log</h3>
+                    <div id="moveHistory" class="move-history"></div>
+                </div>
+            </div>
+        </div>
+    
+    <!-- FEN Modal -->
+    <div id="fenModal" class="modal">
+        <div class="modal-content">
+            <h2>Load FEN Position</h2>
+            <input id="fenInput" type="text" placeholder="Enter FEN string...">
+            <div class="modal-buttons">
+                <button onclick="loadFenPosition(document.getElementById('fenInput').value)">Load</button>
+                <button class="secondary-btn" onclick="closeFenModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Global state
+        let boardState = null;
+        let selectedSquare = null;
+        let lastHint = null;
+        let hintStage = 0; // 0 = no hint / ready for first click, 1 = waiting to reveal destination
+        let moveInProgress = false;
+        let playMode = 'analyze';
+        let userColor = 'white';
+        let analysisPollInterval = null;
+        let aiMoveInProgress = false;  // Prevent multiple AI moves from being triggered
+        let boardLoadInProgress = false;  // Prevent race conditions
+        let pendingBoardReload = false;  // Queue one extra reload when a refresh is requested mid-load
+        let boardFlipped = false;  // False: white at bottom. True: black at bottom.
+        
+        const API_BASE = '/api';
+        const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+        const RANKS = ['8', '7', '6', '5', '4', '3', '2', '1'];
+        
+        const PIECES = {
+            'K': '\u2654', 'Q': '\u2655', 'R': '\u2656', 'B': '\u2657', 'N': '\u2658', 'P': '\u2659',
+            'k': '\u265A', 'q': '\u265B', 'r': '\u265C', 'b': '\u265D', 'n': '\u265E', 'p': '\u265F'
+        };
+        
+        // Initialize board on page load
+        async function initBoard() {
+            console.log('Initializing board...');
+            // Ensure app always starts from the default chess starting position.
+            try {
+                await fetch(`${API_BASE}/reset`, { method: 'POST' });
+            } catch (error) {
+                console.error('Startup reset failed:', error);
+            }
+            await loadBoardState();
+        }
+
+        function getDisplayFiles() {
+            return boardFlipped ? [...FILES].reverse() : FILES;
+        }
+
+        function getDisplayRanks() {
+            return boardFlipped ? [...RANKS].reverse() : RANKS;
+        }
+
+        function renderBoardCoordinates() {
+            const rankLabels = document.querySelector('.rank-labels');
+            const fileLabels = document.querySelector('.file-labels');
+            const displayRanks = getDisplayRanks();
+            const displayFiles = getDisplayFiles();
+
+            if (rankLabels) {
+                rankLabels.innerHTML = displayRanks.map(rank => `<div>${rank}</div>`).join('');
+            }
+            if (fileLabels) {
+                fileLabels.innerHTML = displayFiles.map(file => `<span>${file}</span>`).join('');
+            }
+        }
+
+        function updateDashboardMeta() {
+            const modeBadge = document.getElementById('modeBadge');
+            const turnBadge = document.getElementById('turnBadge');
+            const orientationBadge = document.getElementById('orientationBadge');
+            const moveCountBadge = document.getElementById('moveCountBadge');
+
+            if (modeBadge) {
+                modeBadge.textContent = playMode === 'play_vs_ai' ? 'vs AI' : 'Analyze';
+            }
+
+            if (turnBadge) {
+                const turn = boardState && boardState.whose_turn ? boardState.whose_turn : 'white';
+                turnBadge.textContent = turn.charAt(0).toUpperCase() + turn.slice(1);
+            }
+
+            if (orientationBadge) {
+                orientationBadge.textContent = boardFlipped ? 'Black' : 'White';
+            }
+
+            if (moveCountBadge) {
+                const count = boardState && Array.isArray(boardState.move_history) ? boardState.move_history.length : 0;
+                moveCountBadge.textContent = String(count);
+            }
+        }
+
+        function parseFenPlacementToSquareMap(fen) {
+            const squareMap = {};
+            const piecePlacement = String(fen || '').split(' ')[0] || '';
+            const rows = piecePlacement.split('/');
+            if (rows.length !== 8) {
+                return squareMap;
+            }
+
+            for (let rowIdx = 0; rowIdx < 8; rowIdx++) {
+                const row = rows[rowIdx];
+                let fileIdx = 0;
+                for (const char of row) {
+                    if (char >= '1' && char <= '8') {
+                        fileIdx += parseInt(char, 10);
+                    } else if (fileIdx < 8) {
+                        const square = `${FILES[fileIdx]}${RANKS[rowIdx]}`;
+                        squareMap[square] = char;
+                        fileIdx++;
+                    }
+                }
+            }
+            return squareMap;
+        }
+
+        function toggleBoardOrientation() {
+            boardFlipped = !boardFlipped;
+            if (boardState && boardState.fen) {
+                renderBoard(boardState.fen);
+            } else {
+                renderBoardCoordinates();
+            }
+            updateDashboardMeta();
+            showStatus(boardFlipped ? 'Board switched: black at bottom.' : 'Board switched: white at bottom.', 'info');
+        }
+        
+        // Load board state from server
+        async function loadBoardState() {
+            // Prevent multiple concurrent board loads
+            if (boardLoadInProgress) {
+                pendingBoardReload = true;
+                console.log('Board load already in progress, queueing one follow-up reload...');
+                return;
+            }
+            
+            boardLoadInProgress = true;
+            
+            try {
+                console.log('Fetching board state...');
+                const response = await fetch(`${API_BASE}/board`);
+                const data = await response.json();
+                console.log('Board state:', data);
+                
+                boardState = data;
+                renderBoard(data.fen);
+                updateMoveHistory(data.move_history);
+                updateDashboardMeta();
+                loadCapturedPieces();  // Load captured pieces display
+                
+                if (data.is_game_over) {
+                    showStatus('Game Over!', 'info');
+                }
+                
+                // If it's AI's turn in play vs AI mode, make AI move (with guard to prevent multiple triggers)
+                if (playMode === 'play_vs_ai' && !aiMoveInProgress) {
+                    const isUserTurn = (userColor === 'white' && data.whose_turn === 'white') ||
+                                       (userColor === 'black' && data.whose_turn === 'black');
+                    
+                    if (!isUserTurn) {
+                        console.log("AI's turn, getting move...");
+                        aiMoveInProgress = true;
+                        await new Promise(r => setTimeout(r, 800));
+                        await makeAIMove();
+                        aiMoveInProgress = false;
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load board state:', error);
+                showStatus('Failed to connect to server: ' + error.message, 'error');
+            } finally {
+                boardLoadInProgress = false;
+                if (pendingBoardReload) {
+                    pendingBoardReload = false;
+                    setTimeout(() => loadBoardState(), 0);
+                }
+            }
+        }
+        
+        // Render the board based on FEN
+        function renderBoard(fen) {
+            const board = document.getElementById('board');
+            board.innerHTML = '';
+
+            renderBoardCoordinates();
+            const squareMap = parseFenPlacementToSquareMap(fen);
+            const displayRanks = getDisplayRanks();
+            const displayFiles = getDisplayFiles();
+
+            for (const rank of displayRanks) {
+                for (const file of displayFiles) {
+                    const square = file + rank;
+                    const pieceChar = squareMap[square];
+                    const squareDiv = createSquareDiv(square);
+                    if (pieceChar && PIECES[pieceChar]) {
+                        const span = document.createElement('span');
+                        span.textContent = PIECES[pieceChar];
+                        span.className = pieceChar === pieceChar.toUpperCase() ? 'white-piece' : 'black-piece';
+                        squareDiv.appendChild(span);
+                    }
+                    board.appendChild(squareDiv);
+                }
+            }
+
+            selectedSquare = null;
+        }
+        
+        // Create a square div element
+        function createSquareDiv(square) {
+            const div = document.createElement('div');
+            div.className = 'square';
+            div.dataset.square = square;
+            div.onclick = () => handleSquareClick(square);
+            
+            const file = square.charCodeAt(0) - 'a'.charCodeAt(0);
+            const rank = parseInt(square[1]) - 1;
+            if ((file + rank) % 2 === 0) {
+                div.classList.add('light');
+            } else {
+                div.classList.add('dark');
+            }
+            
+            return div;
+        }
+        
+        // Handle square click
+        async function handleSquareClick(square) {
+            if (moveInProgress) {
+                console.log('Move already in progress');
+                return;
+            }
+            
+            console.log('Clicked:', square);
+            
+            if (selectedSquare === null) {
+                selectedSquare = square;
+                document.querySelector(`[data-square="${square}"]`).classList.add('selected');
+            } else {
+                const fromSquare = selectedSquare;
+                const toSquare = square;
+                
+                document.querySelectorAll('.square.selected').forEach(sq => sq.classList.remove('selected'));
+                selectedSquare = null;
+                
+                if (fromSquare !== toSquare) {
+                    await makeMove(fromSquare, toSquare);
+                }
+            }
+        }
+        
+        // Make a move
+        async function makeMove(from, to) {
+            moveInProgress = true;
+            
+            try {
+                const response = await fetch(`${API_BASE}/move`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ from, to })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    showStatus('Invalid move: ' + (data.error || 'unknown error'), 'error');
+                } else {
+                    showStatus('Move made!', 'success');
+                    await loadBoardState();
+                }
+            } catch (error) {
+                console.error('Move failed:', error);
+                showStatus('Move failed: ' + error.message, 'error');
+            } finally {
+                moveInProgress = false;
+            }
+        }
+        
+        // Get hint
+        async function getHint() {
+            try {
+                const response = await fetch(`${API_BASE}/hint`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showStatus('No hint available', 'error');
+                    return;
+                }
+
+                // First click: highlight the piece that should move (from-square).
+                // Second click (immediately after): reveal the destination (to-square).
+                if (!lastHint || lastHint.from !== data.from || hintStage === 0) {
+                    // New hint or first click: show only the from-square
+                    document.querySelectorAll('.square.hint').forEach(sq => sq.classList.remove('hint'));
+                    const fromEl = document.querySelector(`[data-square="${data.from}"]`);
+                    if (fromEl) fromEl.classList.add('hint');
+                    showStatus(`Piece to move: ${data.from} (click Hint again to reveal best move)`, 'info');
+                    hintStage = 1;
+                } else {
+                    // Second click: reveal full move (from + to)
+                    document.querySelectorAll('.square.hint').forEach(sq => sq.classList.remove('hint'));
+                    const fromEl = document.querySelector(`[data-square="${data.from}"]`);
+                    const toEl = document.querySelector(`[data-square="${data.to}"]`);
+                    if (fromEl) fromEl.classList.add('hint');
+                    if (toEl) toEl.classList.add('hint');
+                    const promoSuffix = data.promotion ? `=${data.promotion.toUpperCase()}` : '';
+                    showStatus(`Best move: ${data.from} -> ${data.to}${promoSuffix}`, 'info');
+                    hintStage = 0;
+                }
+
+                lastHint = data;
+            } catch (error) {
+                console.error('Hint failed:', error);
+                showStatus('Failed to get hint', 'error');
+            }
+        }
+        
+        // Undo move
+        async function undoMove() {
+            try {
+                const response = await fetch(`${API_BASE}/undo`, { method: 'POST' });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showStatus('Move undone', 'success');
+                    await loadBoardState();
+                } else {
+                    showStatus('Cannot undo', 'error');
+                }
+            } catch (error) {
+                console.error('Undo failed:', error);
+            }
+        }
+        
+        // Reset game
+        async function resetGame() {
+            try {
+                const response = await fetch(`${API_BASE}/reset`, { method: 'POST' });
+                
+                if (response.ok) {
+                    showStatus('Game reset', 'success');
+                    await loadBoardState();
+                }
+            } catch (error) {
+                console.error('Reset failed:', error);
+            }
+        }
+        
+        // Load FEN position
+        async function loadFenPosition(fen) {
+            if (!fen.trim()) {
+                showStatus('Please enter a FEN string', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/load-fen`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fen })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showStatus('Position loaded', 'success');
+                    closeFenModal();
+                    await loadBoardState();
+                    await analyzePosition();
+                } else {
+                    showStatus('Invalid FEN: ' + data.error, 'error');
+                }
+            } catch (error) {
+                console.error('Load FEN failed:', error);
+                showStatus('Failed to load FEN', 'error');
+            }
+        }
+        
+        // Set skill level
+        async function setSkillLevel(level) {
+            try {
+                const response = await fetch(`${API_BASE}/skill-level`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ skill_level: level })
+                });
+                
+                if (response.ok) {
+                    showStatus(`Skill level: ${level}`, 'info');
+                }
+            } catch (error) {
+                console.error('Skill level failed:', error);
+            }
+        }
+        
+        // Global voice state
+        let currentSpeechUtterance = null;
+        
+        // Speak text using Web Speech API
+        function speakExplanation(text) {
+            if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+                showStatus('Text-to-speech is not supported in this browser.', 'error');
+                return;
+            }
+
+            // Stop any ongoing speech
+            if (currentSpeechUtterance) {
+                window.speechSynthesis.cancel();
+            }
+            
+            // Remove trailing source info for cleaner reading
+            const rawText = typeof text === 'string' ? text : String(text || '');
+            const explanation = rawText.split('Source:')[0].trim();
+            if (!explanation) {
+                showStatus('No explanation available to read.', 'error');
+                return;
+            }
+            
+            currentSpeechUtterance = new SpeechSynthesisUtterance(explanation);
+            currentSpeechUtterance.rate = 1.0;
+            currentSpeechUtterance.pitch = 1.0;
+            currentSpeechUtterance.volume = 1.0;
+            currentSpeechUtterance.onend = () => {
+                currentSpeechUtterance = null;
+                updateVoiceButtonState();
+            };
+            currentSpeechUtterance.onerror = () => {
+                currentSpeechUtterance = null;
+                updateVoiceButtonState();
+                showStatus('Speech playback failed.', 'error');
+            };
+            
+            window.speechSynthesis.speak(currentSpeechUtterance);
+            
+            // Update button state
+            updateVoiceButtonState();
+        }
+        
+        // Stop voice
+        function stopVoice() {
+            window.speechSynthesis.cancel();
+            currentSpeechUtterance = null;
+            updateVoiceButtonState();
+        }
+        
+        // Toggle pause/resume voice
+        function toggleVoicePause() {
+            if (window.speechSynthesis.paused) {
+                window.speechSynthesis.resume();
+            } else {
+                window.speechSynthesis.pause();
+            }
+            updateVoiceButtonState();
+        }
+        
+        // Update voice button UI state
+        function updateVoiceButtonState() {
+            const voiceBtn = document.getElementById('voiceBtn');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const stopBtn = document.getElementById('stopBtn');
+            
+            if (!voiceBtn) return;
+            if (!('speechSynthesis' in window)) {
+                voiceBtn.disabled = true;
+                voiceBtn.style.opacity = '0.5';
+                voiceBtn.textContent = 'TTS Unsupported';
+                if (pauseBtn) pauseBtn.style.display = 'none';
+                if (stopBtn) stopBtn.style.display = 'none';
+                return;
+            }
+            
+            const isSpeaking = window.speechSynthesis.speaking;
+            const isPaused = window.speechSynthesis.paused;
+            
+            voiceBtn.style.opacity = isSpeaking ? '0.5' : '1';
+            voiceBtn.disabled = isSpeaking;
+            
+            if (pauseBtn) {
+                pauseBtn.style.display = isSpeaking ? 'block' : 'none';
+                pauseBtn.textContent = isPaused ? 'Resume' : 'Pause';
+            }
+            
+            if (stopBtn) {
+                stopBtn.style.display = isSpeaking ? 'block' : 'none';
+            }
+        }
+        
+        // ===== VOICE INPUT (Speech-to-Text) =====
+        let voiceRecognition = null;
+        let isListening = false;
+        
+        // Initialize voice recognition
+        function initVoiceRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            if (!SpeechRecognition) {
+                alert('Speech Recognition not supported in your browser. Please use Chrome, Edge, or Safari.');
+                return null;
+            }
+            
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+            
+            recognition.onstart = () => {
+                isListening = true;
+                updateVoiceInputUI('listening');
+                showStatus('Listening... Say your move (e.g., "e2 to e4")', 'info');
+            };
+            
+            recognition.onresult = (event) => {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                
+                // Show interim results
+                if (!event.results[event.results.length - 1].isFinal) {
+                    updateVoiceInputUI('interim', transcript);
+                    return;
+                }
+                
+                // Final result - process the move
+                updateVoiceInputUI('final', transcript);
+                processSpokenMove(transcript);
+            };
+            
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                showStatus(`Error: ${event.error}`, 'error');
+                updateVoiceInputUI('idle');
+            };
+            
+            recognition.onend = () => {
+                isListening = false;
+                updateVoiceInputUI('idle');
+            };
+            
+            return recognition;
+        }
+        
+        // Toggle voice input
+        function toggleVoiceInput() {
+            if (!voiceRecognition) {
+                voiceRecognition = initVoiceRecognition();
+                if (!voiceRecognition) return;
+            }
+            
+            if (isListening) {
+                voiceRecognition.stop();
+            } else {
+                voiceRecognition.start();
+            }
+        }
+        
+        // Update voice input UI
+        function updateVoiceInputUI(state, text = '') {
+            const btn = document.getElementById('voiceInputBtn');
+            const status = document.getElementById('voiceInputStatus');
+            
+            if (state === 'listening') {
+                btn.style.background = '#e74c3c';
+                btn.textContent = 'Listening...';
+                status.style.display = 'block';
+                status.textContent = 'Listening...';
+            } else if (state === 'interim') {
+                status.style.display = 'block';
+                status.textContent = `"${text}"`;
+            } else if (state === 'final') {
+                status.style.display = 'block';
+                status.textContent = `Heard: "${text}"`;
+            } else {
+                btn.style.background = '#667eea';
+                btn.textContent = 'Speak Move';
+                status.style.display = 'none';
+            }
+        }
+        
+        // Parse spoken move and convert to UCI notation
+        function parseSpokenMove(transcript) {
+            // Normalize transcript
+            const text = transcript.toLowerCase().trim();
+            
+            // Remove common words
+            let cleaned = text
+                .replace(/\bto\b/g, '')
+                .replace(/\bfrom\b/g, '')
+                .replace(/\bfour\b/g, '4')
+                .replace(/\bfive\b/g, '5')
+                .replace(/\bsix\b/g, '6')
+                .replace(/\bseven\b/g, '7')
+                .replace(/\beight\b/g, '8')
+                .replace(/\bnine\b/g, '9')
+                .replace(/\bone\b/g, '1')
+                .replace(/\btwo\b/g, '2')
+                .replace(/\bthree\b/g, '3')
+                .replace(/\bzero\b/g, '0')
+                .replace(/\bo\b/g, '0')  // common speech misread of zero
+                .trim();
+            
+            // Try to extract file and rank pairs
+            const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+            const ranks = ['1', '2', '3', '4', '5', '6', '7', '8'];
+            
+            // Pattern: letter+digit letter+digit (with optional spaces)
+            const movePattern = /([a-h])\s*([1-8])\s+([a-h])\s*([1-8])/i;
+            const match = cleaned.match(movePattern);
+            
+            if (match) {
+                const from = match[1].toLowerCase() + match[2];
+                const to = match[3].toLowerCase() + match[4];
+                return from + to;  // UCI notation
+            }
+            
+            return null;
+        }
+        
+        // Process the spoken move
+        async function processSpokenMove(transcript) {
+            const moveUCI = parseSpokenMove(transcript);
+            
+            if (!moveUCI) {
+                showStatus(`Couldn't understand move. Try saying "e2 to e4" or "e2 e4"`, 'error');
+                return;
+            }
+            
+            const fromSq = moveUCI.substring(0, 2);
+            const toSq = moveUCI.substring(2, 4);
+            
+            console.log(`Parsed move: ${moveUCI} (from: ${fromSq}, to: ${toSq})`);
+            
+            // Make the move using existing API
+            try {
+                const response = await fetch(`${API_BASE}/move`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ from: fromSq, to: toSq })
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    showStatus(`Invalid move: ${error.error || 'Unknown error'}`, 'error');
+                    return;
+                }
+                
+                const data = await response.json();
+                console.log('Move successful:', data);
+                showStatus(`Moved ${moveUCI}`, 'success');
+                loadBoardState();  // Refresh board - this will handle AI move automatically in AI mode
+            } catch (error) {
+                console.error('Move failed:', error);
+                showStatus('Move failed', 'error');
+            }
+        }
+        
+        // Display analysis (handles game-level structured explanations)
+        function displayAnalysis(analysis) {
+            const analysisBox = document.getElementById('analysis');
+
+            if (!analysis || !analysis.quality) {
+                analysisBox.innerHTML = `
+                    <div class="analysis-empty">
+                        <h4>Analyzing...</h4>
+                        <p>The engine and coach are working through the position.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const header = analysis.quality || 'Analysis';
+            const explanationText = analysis.explanation || '<em>No explanation returned</em>';
+
+            // Render concept tags if available
+            const tagsHtml = (analysis.concept_tags && analysis.concept_tags.length > 0)
+                ? `<div class="analysis-tags">${analysis.concept_tags.map(tag => `<span class="analysis-tag">${tag}</span>`).join('')}</div>`
+                : '';
+            const visionHtml = analysis.extracted_fen
+                ? `<div class="analysis-fen"><span>Extracted FEN</span><code>${analysis.extracted_fen}</code></div>`
+                : '';
+
+            // Convert explanation text into paragraphs or bullets
+            let explanationHtml = '';
+            // Normalize newlines
+            const norm = explanationText.replace(/\r/g, '');
+            const lines = norm.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+
+            // If lines look like bullet points (start with -, bullet, numbering, or *) render as list
+            const looksLikeList = lines.length > 1 && lines.every(l => /^(-|\u2022|\d+\.|\*)\s+/.test(l));
+
+            if (looksLikeList) {
+                explanationHtml = '<ul style="margin:4px 0 0 18px; color:#333;">' +
+                    lines.map(l => `<li>${l.replace(/^(-|\u2022|\d+\.|\*)\s+/, '')}</li>`).join('') +
+                    '</ul>';
+            } else if (lines.length > 1) {
+                explanationHtml = lines.map(l => `<p style="margin:6px 0;">${l}</p>`).join('');
+            } else {
+                explanationHtml = `<p style="margin:6px 0;">${explanationText}</p>`;
+            }
+
+            const html = `
+                <div class="analysis-card-header">
+                    <h4>${header}</h4>
+                    <span class="source-pill">${analysis.explanation_source || 'unknown'}</span>
+                </div>
+                ${tagsHtml}
+                ${visionHtml}
+                <div class="analysis-copy">
+                    ${explanationHtml}
+                </div>
+                <div style="margin-top: 8px; display: flex; gap: 6px;">
+                    <button id="voiceBtn" style="flex: 1; padding: 6px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em;">Read Explanation</button>
+                    <button id="pauseBtn" onclick="toggleVoicePause()" style="display: none; flex: 1; padding: 6px; background: #764ba2; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em;">Pause</button>
+                    <button id="stopBtn" onclick="stopVoice()" style="display: none; flex: 1; padding: 6px; background: #e74c3c; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em;">Stop</button>
+                </div>
+            `;
+
+            analysisBox.innerHTML = html;
+            const voiceBtn = document.getElementById('voiceBtn');
+            if (voiceBtn) {
+                voiceBtn.addEventListener('click', () => speakExplanation(explanationText));
+            }
+            updateVoiceButtonState();
+        }
+
+        function displayVisionError(details) {
+            const analysisBox = document.getElementById('analysis');
+            const message = String(details || 'Vision analysis failed');
+            analysisBox.innerHTML = `
+                <div class="analysis-card-header">
+                    <h4>Vision Upload Error</h4>
+                    <span class="source-pill">vision</span>
+                </div>
+                <div style="margin-top: 8px; padding: 8px; background: #ffebee; border-radius: 12px; color: #b71c1c;">
+                    <p style="margin: 0; white-space: pre-wrap;">${message}</p>
+                </div>
+            `;
+        }
+
+        function buildFenFromRenderedBoard() {
+            // Reverse map from rendered chess glyph to FEN piece letter.
+            const glyphToPiece = {};
+            Object.keys(PIECES).forEach(piece => {
+                glyphToPiece[PIECES[piece]] = piece;
+            });
+
+            const ranks = [];
+            for (let rankIdx = 0; rankIdx < RANKS.length; rankIdx++) {
+                const rank = RANKS[rankIdx];
+                let row = '';
+                let empty = 0;
+
+                for (let fileIdx = 0; fileIdx < FILES.length; fileIdx++) {
+                    const file = FILES[fileIdx];
+                    const square = `${file}${rank}`;
+                    const pieceSpan = document.querySelector(`[data-square="${square}"] span`);
+                    const glyph = pieceSpan ? pieceSpan.textContent.trim() : '';
+                    const piece = glyph ? glyphToPiece[glyph] : null;
+
+                    if (piece) {
+                        if (empty > 0) {
+                            row += String(empty);
+                            empty = 0;
+                        }
+                        row += piece;
+                    } else {
+                        empty += 1;
+                    }
+                }
+
+                if (empty > 0) {
+                    row += String(empty);
+                }
+                ranks.push(row);
+            }
+
+            const placement = ranks.join('/');
+            const fenParts = boardState && boardState.fen ? boardState.fen.split(' ') : [];
+            const turn = fenParts[1] || 'w';
+            const castling = fenParts[2] || '-';
+            const ep = fenParts[3] || '-';
+            const halfmove = fenParts[4] || '0';
+            const fullmove = fenParts[5] || '1';
+            return `${placement} ${turn} ${castling} ${ep} ${halfmove} ${fullmove}`;
+        }
+        
+        // Update move history
+        function updateMoveHistory(moves) {
+            const historyDiv = document.getElementById('moveHistory');
+            if (!moves || moves.length === 0) {
+                historyDiv.innerHTML = '<div class="history-empty">No moves yet</div>';
+                return;
+            }
+
+            const rows = [];
+            for (let i = 0; i < moves.length; i += 2) {
+                const moveNumber = Math.floor(i / 2) + 1;
+                const whiteMove = moves[i] || '';
+                const blackMove = moves[i + 1] || '';
+                rows.push(`
+                    <div class="history-row">
+                        <div class="history-index">${moveNumber}.</div>
+                        <div class="history-pair">
+                            <span class="history-move">${whiteMove}</span>
+                            ${blackMove ? `<span class="history-move">${blackMove}</span>` : ''}
+                        </div>
+                    </div>
+                `);
+            }
+
+            historyDiv.innerHTML = rows.join('');
+        }
+        
+        // Load and display captured pieces
+        async function loadCapturedPieces() {
+            try {
+                const response = await fetch(`${API_BASE}/captured-pieces`);
+                const data = await response.json();
+                
+                // Display white's captured pieces (black pieces)
+                const whiteDiv = document.querySelector('#whiteCaptures .pieces');
+                whiteDiv.innerHTML = data.black_captured.join('') || '<em>None</em>';
+                const whiteCount = document.getElementById('whiteCaptureCount');
+                if (whiteCount) {
+                    whiteCount.textContent = String(data.black_captured.length || 0);
+                }
+                
+                // Display black's captured pieces (white pieces)
+                const blackDiv = document.querySelector('#blackCaptures .pieces');
+                blackDiv.innerHTML = data.white_captured.join('') || '<em>None</em>';
+                const blackCount = document.getElementById('blackCaptureCount');
+                if (blackCount) {
+                    blackCount.textContent = String(data.white_captured.length || 0);
+                }
+            } catch (error) {
+                console.error('Failed to load captured pieces:', error);
+            }
+        }
+        
+        // Show status message
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+            
+            if (type === 'success' || type === 'info') {
+                setTimeout(() => { statusDiv.textContent = ''; }, 3000);
+            }
+        }
+        
+        // Modal functions
+        function openFenModal() {
+            document.getElementById('fenModal').classList.add('active');
+        }
+        
+        function closeFenModal() {
+            document.getElementById('fenModal').classList.remove('active');
+            document.getElementById('fenInput').value = '';
+        }
+        
+        document.getElementById('fenModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeFenModal();
+            }
+        });
+        
+        // Set play mode
+        async function setPlayMode(mode, color) {
+            try {
+                const response = await fetch(`${API_BASE}/play-mode`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ mode, color })
+                });
+                
+                const data = await response.json();
+                playMode = mode;
+                userColor = color;
+                updateDashboardMeta();
+                
+                document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelector(`[data-mode="${mode}"]`).classList.add('active');
+                
+                showStatus(`Mode: ${mode === 'play_vs_ai' ? 'vs AI' : 'Analyze'} | Your color: ${color}`, 'info');
+                await loadBoardState();
+            } catch (error) {
+                console.error('Failed to set play mode:', error);
+            }
+        }
+        
+        // Random color for AI mode
+        function randomAIMode() {
+            const color = Math.random() > 0.5 ? 'white' : 'black';
+            setPlayMode('play_vs_ai', color);
+        }
+        
+        // Make AI move
+        async function makeAIMove() {
+            try {
+                console.log('Requesting AI move...');
+                const response = await fetch(`${API_BASE}/ai-move`);
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    showStatus('AI could not move', 'error');
+                    aiMoveInProgress = false;
+                    return;
+                }
+                
+                console.log(`AI moved: ${data.from} -> ${data.to}`);
+                // Reload board state to reflect AI move
+                // Don't set boardLoadInProgress here since loadBoardState will manage it
+                boardLoadInProgress = false;  // Reset so the next load works
+                await loadBoardState();
+            } catch (error) {
+                console.error('AI move failed:', error);
+                aiMoveInProgress = false;
+            }
+        }
+        
+        // Poll for analysis
+        // Analyze the user's last move
+        async function analyzeLastMove() {
+            try {
+                showStatus('Analyzing your move (this may take a few seconds)...', 'info');
+                const response = await fetch(`${API_BASE}/analyze-last-move`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const analysis = await response.json();
+                
+                if (!response.ok) {
+                    showStatus(`Error: ${analysis.error}`, 'error');
+                    return;
+                }
+                
+                displayAnalysis(analysis);
+                showStatus('Analysis complete!', 'success');
+                // Reload board state to ensure frontend is synced with backend
+                await loadBoardState();
+            } catch (error) {
+                console.error('Analysis failed:', error);
+                showStatus('Failed to analyze move', 'error');
+            }
+        }
+        
+        // Explain why the AI made its last move
+        async function explainAIMove() {
+            try {
+                showStatus('Analyzing AI move (this may take a few seconds)...', 'info');
+                const response = await fetch(`${API_BASE}/explain-ai-move`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const analysis = await response.json();
+                
+                if (!response.ok) {
+                    showStatus(`Error: ${analysis.error}`, 'error');
+                    return;
+                }
+                
+                displayAnalysis(analysis);
+                showStatus('Analysis complete!', 'success');
+                // Reload board state to ensure frontend is synced with backend
+                await loadBoardState();
+            } catch (error) {
+                console.error('Explanation failed:', error);
+                showStatus('Failed to explain AI move', 'error');
+            }
+        }
+        
+        // Game position analysis functions
+        async function analyzePosition() {
+            try {
+                showStatus('Analyzing position...', 'info');
+                const response = await fetch(`${API_BASE}/analyze-position`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const analysis = await response.json();
+                
+                if (!response.ok) {
+                    showStatus(`Error: ${analysis.error}`, 'error');
+                    return;
+                }
+                
+                displayAnalysis(analysis);
+                showStatus('Analysis complete!', 'success');
+            } catch (error) {
+                console.error('Position analysis failed:', error);
+                showStatus('Failed to analyze position', 'error');
+            }
+        }
+        
+        async function analyzeTactics() {
+            try {
+                showStatus('Analyzing tactics...', 'info');
+                const response = await fetch(`${API_BASE}/analyze-threats`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const analysis = await response.json();
+                
+                if (!response.ok) {
+                    showStatus(`Error: ${analysis.error}`, 'error');
+                    return;
+                }
+                
+                displayAnalysis(analysis);
+                showStatus('Analysis complete!', 'success');
+            } catch (error) {
+                console.error('Tactics analysis failed:', error);
+                showStatus('Failed to analyze tactics', 'error');
+            }
+        }
+        
+        async function analyzeStrategy() {
+            try {
+                showStatus('Analyzing strategy...', 'info');
+                const response = await fetch(`${API_BASE}/analyze-plans`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const analysis = await response.json();
+                
+                if (!response.ok) {
+                    showStatus(`Error: ${analysis.error}`, 'error');
+                    return;
+                }
+                
+                displayAnalysis(analysis);
+                showStatus('Analysis complete!', 'success');
+            } catch (error) {
+                console.error('Strategy analysis failed:', error);
+                showStatus('Failed to analyze strategy', 'error');
+            }
+        }
+        
+        async function analyzeBestMoves() {
+            try {
+                showStatus('Finding best moves...', 'info');
+                const response = await fetch(`${API_BASE}/analyze-best-moves`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const analysis = await response.json();
+                
+                if (!response.ok) {
+                    showStatus(`Error: ${analysis.error}`, 'error');
+                    return;
+                }
+                
+                displayAnalysis(analysis);
+                showStatus('Analysis complete!', 'success');
+            } catch (error) {
+                console.error('Best moves analysis failed:', error);
+                showStatus('Failed to analyze best moves', 'error');
+            }
+        }
+        
+        function openBoardImagePicker() {
+            const input = document.getElementById('boardImageInput');
+            if (!input) {
+                showStatus('Image picker is not available', 'error');
+                return;
+            }
+            input.click();
+        }
+
+        async function analyzeBoardImageFromFile(event) {
+            const input = event.target;
+            const file = input.files && input.files[0];
+            if (!file) {
+                return;
+            }
+
+            const allowedImageTypes = ['image/png', 'image/jpeg', 'image/webp'];
+            if (!allowedImageTypes.includes(file.type)) {
+                showStatus('Use PNG/JPEG/WEBP image files for board analysis', 'error');
+                input.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = async () => {
+                try {
+                    showStatus('Analyzing board image...', 'info');
+                    const response = await fetch(`${API_BASE}/analyze-board-image`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            image_data: reader.result,
+                            apply_to_board: true
+                        })
+                    });
+
+                    const analysis = await response.json();
+                    if (!response.ok) {
+                        const errorText = analysis.error || 'Vision analysis failed';
+                        showStatus(`Error: ${errorText}`, 'error');
+                        displayVisionError(
+                            [
+                                `Error: ${errorText}`,
+                                analysis.extracted_fen ? `Extracted FEN: ${analysis.extracted_fen}` : '',
+                            ].filter(Boolean).join('\n')
+                        );
+                        return;
+                    }
+
+                    await loadBoardState();
+                    showStatus('Board updated. Running position analysis...', 'info');
+                    await analyzePosition();
+                } catch (error) {
+                    console.error('Vision analysis failed:', error);
+                    showStatus('Failed to analyze board image', 'error');
+                } finally {
+                    input.value = '';
+                }
+            };
+            reader.onerror = () => {
+                showStatus('Failed to read image file', 'error');
+                input.value = '';
+            };
+
+            reader.readAsDataURL(file);
+        }
+        // Start when page loads
+        document.addEventListener('DOMContentLoaded', initBoard);
+    </script>
+</body>
+</html>
+
+

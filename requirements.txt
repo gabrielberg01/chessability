@@ -1,0 +1,6 @@
+python-chess
+openai
+flask
+flask-cors
+groq
+ollama
